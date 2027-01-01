@@ -9,7 +9,6 @@ export default function SignUpPage() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -18,7 +17,7 @@ export default function SignUpPage() {
     setError('');
     setLoading(true);
     try {
-      await signup({ name, email, phone, password, role });
+      await signup({ name, email, phone, password });
       navigate('/dashboard');
     } catch (err) {
       setError(err.message || 'Sign up failed. Please try again.');
@@ -86,18 +85,6 @@ export default function SignUpPage() {
                 placeholder="+91 98765 43210"
                 className="w-full px-3.5 py-2.5 bg-[#0e131d] border border-[#1e2638] rounded-lg text-sm text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 placeholder-slate-600"
               />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Account Type</label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#0e131d] border border-[#1e2638] rounded-lg text-sm text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
-              >
-                <option value="user">Standard User</option>
-                <option value="parent">Parent Account (with monitoring)</option>
-              </select>
             </div>
 
             <div>

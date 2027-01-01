@@ -28,7 +28,6 @@ class SignUpIn(CamelModel):
     email: EmailStr
     phone: str | None = None
     password: str = Field(min_length=8, max_length=72)  # bcrypt only uses the first 72 bytes
-    role: Literal["user", "parent"] = "user"
 
     @field_validator("phone")
     @classmethod

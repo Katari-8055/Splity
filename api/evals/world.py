@@ -81,7 +81,7 @@ async def build_world(session: AsyncSession, llm: LLMClient) -> World:
     world = World()
     for name in [ME, *FRIENDS, STRANGER, "Kabir Rao"]:
         world.users[name] = await users.create_user(
-            session, name=name, email=_email(name), password=PASSWORD, phone=None, role="user"
+            session, name=name, email=_email(name), password=PASSWORD, phone=None
         )
     me = world.me
     for name in FRIENDS:

@@ -22,14 +22,13 @@ async def get_by_phone(session: AsyncSession, phone: str) -> User | None:
 
 
 async def create_user(
-    session: AsyncSession, *, name: str, email: str, password: str, phone: str | None, role: str
+    session: AsyncSession, *, name: str, email: str, password: str, phone: str | None
 ) -> User:
     user = User(
         name=name.strip(),
         email=normalize_email(email),
         phone=phone.strip() if phone else None,
         password_hash=hash_password(password),
-        role=role,
     )
     session.add(user)
     try:

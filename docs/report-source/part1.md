@@ -16,8 +16,6 @@ Yeh report sirf tumhare actual repository (`Splity/api` aur `Splity/frontend`) k
 |---|---|---|
 | `api/` | Naya Python backend (FastAPI) + AI layer + evals + tests | Active, main project |
 | `frontend/` | React (Vite) UI | Active |
-| `backend/` | Purana Node.js/Express backend | Sirf reference ke liye rakha, ab use nahi hota |
-| `mcp/` | Purana Node MCP server | Reference only; naya MCP server `api/app/mcp_server.py` mein hai |
 | `docker-compose.yml` | Postgres 16 + pgvector container | Active |
 
 # 1. Project Overview
@@ -80,8 +78,6 @@ Splity in teeno problems ko address karta hai.
 - Observability: `ai_traces`, AI Ops dashboard, Langfuse export.
 - MCP server (same tools).
 - Eval harness: agent, SQL, RAG, red-team suites.
-
-**Frontend pages present but backend not ported (honest point):** `ChildMonitoringPage`, `ChildAnalyticsPage`, `ParentNotificationsPage` call `/api/parent/*`, aur `authService.initUser` `/api/users/init` call karta hai - yeh endpoints Python API mein **nahi** hain. Yeh purane Node backend ka feature tha. `users.role` column mein 'parent' value allowed hai, par logic port nahi hua.
 
 ## 1.6 Project objectives
 
@@ -164,7 +160,7 @@ api/
       llm.py agent.py tools.py tools_ai.py store.py prompts.py guardrails.py
       sql_agent.py rag.py ocr.py receipt_assign.py voice.py categorize.py
       tracing.py ops.py
-  alembic/versions/         # 0001..0005 migrations
+  alembic/versions/         # 0001..0006 migrations
   evals/                    # world.py, datasets/*.yaml, scoring.py, run.py
   scripts/seed_demo.py      # demo user + data
   tests/                    # unit + integration (pytest)
@@ -182,8 +178,7 @@ frontend/
     layouts/MainLayout.jsx  # sidebar/nav, AI Ops link only for admins
     services/api.js         # all API calls, SSE parser, uploads, blob image URLs
     pages/                  # Dashboard, Friends, Groups, GroupDetail, Expenses, AddExpense,
-                            # Bills, Insights, Chat, AIOps, Notifications, SignIn, SignUp,
-                            # ChildMonitoring, ChildAnalytics, ParentNotifications (backend missing)
+                            # Bills, Insights, Chat, AIOps, Notifications, SignIn, SignUp
     components/ui/          # Radix + Tailwind components (button, card, dialog, select ...)
     components/dashboard/   # QuickStats, RecentActivity
 ```

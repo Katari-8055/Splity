@@ -34,7 +34,6 @@ export const authService = {
   signin: (email, password) => fetchAPI('/auth/signin', { method: 'POST', body: JSON.stringify({ email, password }) }),
   signup: (data) => fetchAPI('/auth/signup', { method: 'POST', body: JSON.stringify(data) }),
   getProfile: () => fetchAPI('/users/profile'),
-  initUser: (data) => fetchAPI('/users/init', { method: 'POST', body: JSON.stringify(data) }),
 };
 
 export const userService = {
@@ -101,14 +100,6 @@ export const billService = {
   },
   getBill: (billId) => fetchAPI(`/bills/${billId}`),
   getUserBills: () => fetchAPI('/bills/user/me'),
-};
-
-export const parentService = {
-  getChildren: () => fetchAPI('/parent/children'),
-  addChild: (data) => fetchAPI('/parent/children', { method: 'POST', body: JSON.stringify(data) }),
-  updateThreshold: (relationshipId, thresholdAmount) => fetchAPI(`/parent/children/${relationshipId}`, { method: 'PUT', body: JSON.stringify({ thresholdAmount }) }),
-  getNotifications: () => fetchAPI('/parent/notifications'),
-  getChildAnalytics: (childId) => fetchAPI(`/parent/analytics/${childId}`),
 };
 
 /**

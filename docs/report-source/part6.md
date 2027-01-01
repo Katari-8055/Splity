@@ -90,7 +90,7 @@ PostgreSQL 16 + pgvector (Docker)   17 tables + 4 analytics views + splity_analy
 - `ai_pending_actions` status machine. `ai_traces` spans JSONB.
 - `documents`: vector(768) HNSW cosine + generated tsvector GIN; owner CHECK.
 - `analytics` schema views filtered by `current_setting('app.user_id', true)`; role `splity_analyst`.
-- Migrations 0001-0005; 0004 = tool_call_id TEXT fix.
+- Migrations 0001-0006; 0004 = tool_call_id TEXT fix.
 
 ## 11.6 Important technical concepts (glossary)
 
@@ -287,7 +287,6 @@ PostgreSQL 16 + pgvector (Docker)   17 tables + 4 analytics views + splity_analy
 
 - Final eval percentages invent mat karna. "Harness ready, full run quota se pending" bolo.
 - "Production users" ya "deployed" claim mat karna - repo mein deployment nahi hai.
-- Parent/child monitoring ko naye backend ka feature mat batana.
 - "Regex guardrail se injection solve" mat bolna - layered defense + HITL bolo.
 - "pgvector exact search" mat bolna - HNSW approximate hai.
 - RAG aur text-to-SQL ka role mix mat karna (totals = SQL, lookup = RAG).
@@ -303,4 +302,4 @@ PostgreSQL 16 + pgvector (Docker)   17 tables + 4 analytics views + splity_analy
 5. **Money core:** paise, largest remainder, one ledger, advisory lock.
 6. **Quality core:** ScriptedLLM tests (93 pass), eval harness (4 suites), traces (p50/p95, cost), Langfuse.
 7. **Stories:** tool_call_id TEXT, model retire/temperature, 503 fallback, AND bug via evals, 429 scoring fix.
-8. **Honest gaps:** eval numbers pending, AI module tests, single-process infra, localStorage JWT, parent features not ported.
+8. **Honest gaps:** eval numbers pending, AI module tests, single-process infra, localStorage JWT.

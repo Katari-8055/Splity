@@ -239,7 +239,7 @@ Use Sections 4.8-4.18 in order: chat flow -> pending actions -> text-to-SQL -> R
 - Updated frontend pages: Chat (streaming, confirmation cards, mic), Bills (receipts flow), AI Ops.
 - Wrote tests (unit + integration) and migrations.
 
-> Do not claim: deployment to production, real users, final eval percentages, parent/child monitoring in the new backend.
+> Do not claim: deployment to production, real users, final eval percentages.
 
 ## 10.7 Technical challenges and solutions (STAR-style)
 
@@ -259,5 +259,4 @@ Use Sections 4.8-4.18 in order: chat flow -> pending actions -> text-to-SQL -> R
 - Single-process assumptions (rate limiter, background tasks, local files).
 - JWT in localStorage; no refresh/revocation.
 - Regex injection detector; no ML classifier.
-- Parent/child monitoring not ported.
 - Future: durable job queue, Redis, RLS, semantic cache, model routing, cross-encoder rerank, expense edit/delete with re-indexing, multi-step plan approval, evals on every prompt change.

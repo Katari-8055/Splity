@@ -185,6 +185,7 @@ Technologies jo repository se discover hui (`api/pyproject.toml`, `frontend/pack
 | 0003 | ai_traces |
 | 0004 | `ai_messages.tool_call_id` VARCHAR(100) -> TEXT (Gemini 3 long IDs bug) |
 | 0005 | receipts, receipt_items, `CREATE EXTENSION vector`, documents (+ GIN, HNSW indexes), sql_examples, analytics views, `splity_analyst` role |
+| 0006 | `users.role` hataya - ab sirf ek hi account type hai (user) |
 
 **Interesting detail:** asyncpg ek prepared statement mein multiple SQL commands nahi chalata, isliye 0005 mein views string ko `;` pe split karke alag `op.execute` kiya, aur role statements list mein.
 

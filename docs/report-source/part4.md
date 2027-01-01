@@ -45,7 +45,7 @@ query --> [full-text: websearch_to_tsquery + ts_rank_cd]  \
 ## 6.4 ER diagram (main tables)
 
 ```
-users (id PK, name, email UQ, phone, password_hash, role[user|parent], created_at)
+users (id PK, name, email UQ, phone, password_hash, created_at)
   |1---*  friendships (user_id PK/FK, friend_id PK/FK)        -- stored both directions
   |1---*  group_members (group_id PK/FK, user_id PK/FK) *---1 groups (id, name, created_by FK)
   |                                                              |1---* group_messages (id, group_id, user_id, message)
@@ -73,7 +73,7 @@ analytics schema: my_expenses, my_expense_people, my_settlements, my_receipt_ite
 
 | # | Decision | Why | Alternatives | Trade-off | At scale / senior suggestion |
 |---|---|---|---|---|---|
-| 1 | FastAPI rewrite of Node backend, keep React | AI ecosystem in Python; fix legacy bugs; keep UI | Patch Node backend | Two codebases during migration; legacy shapes kept (`user_id`, `{"error"}`) | Remove legacy aliases after frontend update; delete `backend/` |
+| 1 | FastAPI rewrite of Node backend, keep React | AI ecosystem in Python; fix legacy bugs; keep UI | Patch Node backend | Two codebases during migration; legacy shapes kept (`user_id`, `{"error"}`) | Remove legacy aliases after frontend update |
 | 2 | Service layer shared by REST, agent, MCP | One source of truth for rules/auth | Logic in routes | Slightly more files | Same; add domain events |
 | 3 | Money in integer paise + Decimal | Exact sums | float | Conversion code | Same |
 | 4 | Single ledger CTE, computed on read | Always consistent, no sync bugs | Stored running balances | O(expenses) per query | Materialised balances/cache invalidated on write when data grows |
@@ -110,7 +110,7 @@ analytics schema: my_expenses, my_expense_people, my_settlements, my_receipt_ite
 
 | Table | PK | Important constraints | Indexes |
 |---|---|---|---|
-| users | id (uuid str) | email UNIQUE, role IN (user,parent) | phone |
+| users | id (uuid str) | email UNIQUE | phone |
 | friendships | (user_id, friend_id) | user_id <> friend_id, FK CASCADE | friend_id |
 | groups | id | created_by FK | - |
 | group_members | (group_id, user_id) | FK CASCADE | user_id |
@@ -187,8 +187,6 @@ analytics schema: my_expenses, my_expense_people, my_settlements, my_receipt_ite
 | POST | /api/receipts/{id}/assign | Owner (AI limit) | Item assignment preview |
 | POST | /api/receipts/{id}/split | Owner | Create expense from items |
 
-**Frontend calls with no backend route (not implemented in Python API):** `POST /api/users/init`, `/api/parent/*`.
-
 ## 7.4 Middleware, validation, auth, authorization
 
 - **Middleware:** only `CORSMiddleware` (origins from settings, credentials allowed, methods GET/POST/PUT/PATCH/DELETE, headers Authorization + Content-Type).
@@ -233,8 +231,7 @@ analytics schema: my_expenses, my_expense_people, my_settlements, my_receipt_ite
 6. **Local disk uploads** - single server; backup/cleanup nahi.
 7. **Pending actions cleanup** - expired rows delete karne ka job nahi (status pending rehta hai, par confirm nahi ho sakta).
 8. **No dedicated tests** for OCR/SQL/RAG/guardrails/voice modules; evals full run pending (quota).
-9. **Missing backend for parent/child pages** and `/users/init`.
-10. **HTTPS, secrets manager, deployment hardening** - not in repo.
+9. **HTTPS, secrets manager, deployment hardening** - not in repo.
 
 ## 8.3 Performance analysis
 

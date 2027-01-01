@@ -16,7 +16,6 @@ def public_user(user: User) -> dict:
         "name": user.name,
         "email": user.email,
         "phone": user.phone,
-        "role": user.role,
         "created_at": user.created_at,
     }
 
@@ -28,7 +27,7 @@ def _session_payload(user: User) -> dict:
 @router.post("/signup", status_code=status.HTTP_201_CREATED)
 async def signup(body: SignUpIn, session: SessionDep):
     user = await users_service.create_user(
-        session, name=body.name, email=body.email, password=body.password, phone=body.phone, role=body.role
+        session, name=body.name, email=body.email, password=body.password, phone=body.phone
     )
     return _session_payload(user)
 

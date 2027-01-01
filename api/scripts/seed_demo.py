@@ -46,13 +46,13 @@ async def main() -> None:
             return
 
         me = await users.create_user(
-            session, name="Demo User", email="demo@splity.app", password=PASSWORD, phone=None, role="user"
+            session, name="Demo User", email="demo@splity.app", password=PASSWORD, phone=None
         )
         people = {"me": me}
         for name in PEOPLE:
             email = name.lower().replace(" ", ".") + "@splity.app"
             people[name] = await users.create_user(
-                session, name=name, email=email, password=PASSWORD, phone=None, role="user"
+                session, name=name, email=email, password=PASSWORD, phone=None
             )
             await friends.add_friend(session, me, friend_id=people[name].id)
         # Friends of each other too, so they can split with "me" and with one another.
