@@ -25,7 +25,12 @@ class Settings(BaseSettings):
     # Any LiteLLM model string, e.g. "gemini/gemini-3.8-flash" or "anthropic/claude-haiku-4-5".
     llm_model: str = "gemini/gemini-3.8-flash"
     # Tried in order if the primary model fails before producing output (e.g. 503 "high demand").
-    llm_fallback_models: list[str] = ["gemini/gemini-3.7-flash", "gemini/gemini-3.6-flash"]
+    llm_fallback_models: list[str] = [
+        "gemini/gemini-3.7-flash",
+        "gemini/gemini-3.6-flash",
+        "gemini/gemini-3.5-flash-lite",
+        "gemini/gemini-3.1-flash-lite",
+    ]
     gemini_api_key: str | None = None
     llm_timeout_seconds: float = 30
     llm_max_retries: int = 1

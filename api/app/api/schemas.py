@@ -34,6 +34,7 @@ class SignUpIn(CamelModel):
     def _phone(cls, v: str | None) -> str | None:
         if v in (None, ""):
             return None
+        v = re.sub(r"[\s()-]", "", v)  # people type "+91 98765 43210"
         if not _PHONE.match(v):
             raise ValueError("Invalid phone number")
         return v

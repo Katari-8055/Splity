@@ -34,6 +34,11 @@ from app.services import groups as groups_service
 MAX_TOOL_RESULT_CHARS = 8000
 GIVE_UP_MESSAGE = "I couldn't finish that in a reasonable number of steps. Could you ask in a simpler way?"
 UNAVAILABLE_MESSAGE = "Sorry, the AI service is unavailable right now. Please try again in a moment."
+FAILURE_MESSAGES = {
+    "busy": "Google's AI models are very busy right now. Please try again in a few minutes.",
+    "quota": "The AI request limit for this API key has been used up. Please try again later.",
+    "auth": "The AI API key was not accepted. Please check the key in the server settings.",
+}
 
 
 class AgentState(TypedDict):
@@ -246,12 +251,11 @@ async def run_turn(
             else:
                 final = chunk
     except LLMError as exc:
+        message = FAILURE_MESSAGES.get(exc.reason, UNAVAILABLE_MESSAGE)
         # Keep the stored transcript valid: never save half a tool exchange.
-        await store.append_messages(
-            ctx.session, conversation.id, [user_msg, {"role": "assistant", "content": UNAVAILABLE_MESSAGE}]
-        )
-        trace_id = await tracing.record(ctx.session, trace("error", UNAVAILABLE_MESSAGE, str(exc)))
-        yield {"type": "error", "message": UNAVAILABLE_MESSAGE, "traceId": trace_id}
+        await store.append_messages(ctx.session, conversation.id, [user_msg, {"role": "assistant", "content": message}])
+        trace_id = await tracing.record(ctx.session, trace("error", message, str(exc)))
+        yield {"type": "error", "message": message, "traceId": trace_id}
         return
 
     assert final is not None

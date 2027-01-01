@@ -5,6 +5,7 @@ LiteLLM, so Gemini, Claude and GPT are a config change. Tests use
 ``ScriptedLLM``, so agent behaviour is tested without network calls.
 """
 
+import asyncio
 import json
 import logging
 import time
@@ -18,7 +19,37 @@ logger = logging.getLogger(__name__)
 
 
 class LLMError(Exception):
-    """The model call failed after retries (timeout, quota, provider outage)."""
+    """The model call failed after retries (timeout, quota, provider outage).
+
+    ``reason`` is "busy", "quota", "auth" or "other", so the UI can say what went wrong.
+    """
+
+    def __init__(self, message: str, reason: str = "other"):
+        super().__init__(message)
+        self.reason = reason
+
+
+# Wait before each extra pass over the models when the provider is overloaded.
+BUSY_RETRY_DELAYS = (3.0,)
+
+
+def _failure_reason(exc: Exception) -> str:
+    # Errors that arrive inside a stream are wrapped and always report 503; the real one is the original.
+    original = getattr(exc, "original_exception", None) or exc
+    status = getattr(original, "status_code", None)
+    text = str(original).lower()
+    if status == 429:
+        return "quota"
+    if status in (401, 403) or "api key not valid" in text or "api_key_invalid" in text:
+        return "auth"
+    if status in (500, 502, 503, 504):
+        return "busy"
+    return "other"
+
+
+def _overall_reason(reasons: list[str]) -> str:
+    """The most useful single explanation when models failed for different reasons."""
+    return next((r for r in ("auth", "busy", "quota") if r in reasons), "other")
 
 
 @dataclass
@@ -129,7 +160,16 @@ class LiteLLMClient:
 
         started = time.perf_counter()
         errors: list[str] = []
-        for model in self.models:
+        reasons: list[str] = []
+        # Overload (503) usually clears in seconds, but it arrives inside the stream, where LiteLLM's
+        # num_retries does not apply. So try every model, then retry only the overloaded ones.
+        attempts: list[tuple[str, float]] = [(m, 0.0) for m in self.models]
+        busy: list[str] = []
+        delays = list(BUSY_RETRY_DELAYS)
+        while attempts:
+            model, delay = attempts.pop(0)
+            if delay:
+                await asyncio.sleep(delay)
             chunks = []
             produced_output = False
             try:
@@ -154,10 +194,19 @@ class LiteLLMClient:
             except Exception as exc:  # provider SDKs raise many exception types
                 errors.append(f"{model}: {type(exc).__name__}: {exc}")
                 if produced_output:  # the user already saw partial text; don't mix two models' answers
-                    raise LLMError(errors[-1]) from exc
-                logger.warning("LLM %s failed, trying next fallback: %s", model, type(exc).__name__)
+                    raise LLMError(errors[-1], _failure_reason(exc)) from exc
+                # A timeout (408) already cost the full wait, so it is not retried.
+                reason = _failure_reason(exc)
+                reasons.append(reason)
+                if reason == "busy":
+                    busy.append(model)
+                logger.warning("LLM %s failed (%s): %s", model, reason, type(exc).__name__)
+                if not attempts and busy and delays:
+                    attempts = [(m, 0.0) for m in busy]
+                    attempts[0] = (busy[0], delays.pop(0))
+                    busy = []
         else:
-            raise LLMError(" | ".join(errors))
+            raise LLMError(" | ".join(errors), _overall_reason(reasons))
 
         message = full.choices[0].message
         tool_calls = [
@@ -190,6 +239,7 @@ class LiteLLMClient:
         import litellm
 
         errors: list[str] = []
+        reasons: list[str] = []
         for model in self.models:
             try:
                 response = await litellm.acompletion(
@@ -203,7 +253,8 @@ class LiteLLMClient:
                 raise
             except Exception as exc:
                 errors.append(f"{model}: {type(exc).__name__}: {exc}")
-        raise LLMError(" | ".join(errors))
+                reasons.append(_failure_reason(exc))
+        raise LLMError(" | ".join(errors), _overall_reason(reasons))
 
     async def embed(self, texts):
         import litellm
