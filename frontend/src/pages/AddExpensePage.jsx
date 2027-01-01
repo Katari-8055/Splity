@@ -142,9 +142,9 @@ export default function AddExpensePage() {
         {/* Amount & Category */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Amount ($)</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Amount (₹)</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-slate-500 text-xs font-semibold">$</span>
+              <span className="absolute left-3.5 top-2.5 text-slate-500 text-xs font-semibold">₹</span>
               <input
                 type="number"
                 step="0.01"

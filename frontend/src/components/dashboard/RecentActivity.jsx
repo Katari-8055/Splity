@@ -37,7 +37,7 @@ export default function RecentActivity({ transactions = [] }) {
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-xs font-bold text-slate-100">${parseFloat(t.amount || 0).toFixed(2)}</p>
+                <p className="text-xs font-bold text-slate-100">₹{parseFloat(t.amount || 0).toFixed(2)}</p>
                 <span className="text-[10px] text-slate-400 font-medium">{t.category}</span>
               </div>
             </div>

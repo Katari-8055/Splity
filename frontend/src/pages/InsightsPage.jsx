@@ -45,7 +45,7 @@ export default function InsightsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 bg-[#121722] border border-[#1e2638] rounded-xl shadow-sm">
           <span className="text-[11px] uppercase font-semibold tracking-wider text-slate-400 block">Total Spent (This Month)</span>
-          <span className="text-xl font-bold text-slate-100 font-mono mt-1 block">${totalSpent.toFixed(2)}</span>
+          <span className="text-xl font-bold text-slate-100 font-mono mt-1 block">₹{totalSpent.toFixed(2)}</span>
           <span className="text-[10px] text-emerald-400 mt-1 block">Live aggregated</span>
         </div>
         <div className="p-4 bg-[#121722] border border-[#1e2638] rounded-xl shadow-sm">
@@ -76,7 +76,7 @@ export default function InsightsPage() {
                   <div key={idx} className="space-y-1.5">
                     <div className="flex justify-between text-xs">
                       <span className="text-slate-300 font-medium">{cat.category}</span>
-                      <span className="text-slate-100 font-mono font-semibold">${amount.toFixed(2)} ({percent.toFixed(0)}%)</span>
+                      <span className="text-slate-100 font-mono font-semibold">₹{amount.toFixed(2)} ({percent.toFixed(0)}%)</span>
                     </div>
                     <div className="w-full bg-[#0e131d] h-2 rounded-full overflow-hidden border border-[#1e2638]">
                       <div
@@ -107,7 +107,7 @@ export default function InsightsPage() {
                   <span className="text-xs font-medium text-slate-300">
                     {new Date(m.month).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
                   </span>
-                  <span className="text-xs font-bold text-emerald-400 font-mono">${parseFloat(m.total).toFixed(2)}</span>
+                  <span className="text-xs font-bold text-emerald-400 font-mono">₹{parseFloat(m.total).toFixed(2)}</span>
                 </div>
               ))}
             </div>

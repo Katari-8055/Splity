@@ -25,7 +25,7 @@ export default function QuickStats({ balanceData, totalSpent = 0, groupCount = 0
         </div>
         <div className="mt-2 flex items-baseline space-x-1">
           <span className={`text-2xl font-bold tracking-tight ${netBalance >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-            ${Math.abs(netBalance).toFixed(2)}
+            ₹{Math.abs(netBalance).toFixed(2)}
           </span>
         </div>
         <p className="text-[11px] text-slate-500 mt-1">Overall balance with all friends</p>
@@ -41,7 +41,7 @@ export default function QuickStats({ balanceData, totalSpent = 0, groupCount = 0
         </div>
         <div className="mt-2">
           <span className="text-2xl font-bold text-slate-100 tracking-tight">
-            ${totalYouAreOwed.toFixed(2)}
+            ₹{totalYouAreOwed.toFixed(2)}
           </span>
         </div>
         <p className="text-[11px] text-slate-500 mt-1">Money to be received</p>
@@ -57,7 +57,7 @@ export default function QuickStats({ balanceData, totalSpent = 0, groupCount = 0
         </div>
         <div className="mt-2">
           <span className="text-2xl font-bold text-slate-100 tracking-tight">
-            ${totalYouOwe.toFixed(2)}
+            ₹{totalYouOwe.toFixed(2)}
           </span>
         </div>
         <p className="text-[11px] text-slate-500 mt-1">Debts to settle</p>
@@ -73,7 +73,7 @@ export default function QuickStats({ balanceData, totalSpent = 0, groupCount = 0
         </div>
         <div className="mt-2">
           <span className="text-2xl font-bold text-slate-100 tracking-tight">
-            ${numTotalSpent.toFixed(2)}
+            ₹{numTotalSpent.toFixed(2)}
           </span>
         </div>
         <p className="text-[11px] text-slate-500 mt-1">{numGroupCount} active group(s)</p>

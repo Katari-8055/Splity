@@ -138,7 +138,7 @@ export default function GroupDetailPage() {
                       Paid by <span className="text-slate-400 font-medium">{e.paid_by_name || 'Member'}</span> • {new Date(e.created_at || Date.now()).toLocaleDateString()}
                     </p>
                   </div>
-                  <p className="text-xs font-bold text-emerald-400 font-mono">${parseFloat(e.amount).toFixed(2)}</p>
+                  <p className="text-xs font-bold text-emerald-400 font-mono">₹{parseFloat(e.amount).toFixed(2)}</p>
                 </div>
               ))}
             </div>

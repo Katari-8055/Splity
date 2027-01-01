@@ -108,7 +108,7 @@ export default function GroupsPage() {
                 <h2 className="text-sm font-bold text-slate-100 truncate">{g.name}</h2>
                 <div className="mt-3 pt-3 border-t border-[#1e2638] flex items-center justify-between text-xs">
                   <span className="text-slate-400">Total Spent:</span>
-                  <span className="font-bold text-slate-100">${totalSpent.toFixed(2)}</span>
+                  <span className="font-bold text-slate-100">₹{totalSpent.toFixed(2)}</span>
                 </div>
               </Link>
             );

@@ -62,7 +62,7 @@ export default function ExpensesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-[#121722] border border-[#1e2638] rounded-xl p-3.5">
           <span className="text-[11px] font-medium text-slate-400">Total Spent in View</span>
-          <p className="text-lg font-bold text-slate-100 mt-1">${totalFilteredAmount.toFixed(2)}</p>
+          <p className="text-lg font-bold text-slate-100 mt-1">₹{totalFilteredAmount.toFixed(2)}</p>
         </div>
         <div className="bg-[#121722] border border-[#1e2638] rounded-xl p-3.5">
           <span className="text-[11px] font-medium text-slate-400">Transactions Count</span>
@@ -163,7 +163,7 @@ export default function ExpensesPage() {
                         {e.splits && e.splits.length > 0 ? (
                           <div className="flex flex-col gap-0.5">
                             <span className="text-[11px] text-slate-300 bg-[#1a2233] px-2 py-0.5 rounded border border-[#242f46] inline-block w-fit">
-                              👥 {e.splits.length} people (${(total / e.splits.length).toFixed(2)}/ea)
+                              👥 {e.splits.length} people (₹{(total / e.splits.length).toFixed(2)}/ea)
                             </span>
                           </div>
                         ) : (
@@ -172,17 +172,17 @@ export default function ExpensesPage() {
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <div className="font-bold text-slate-100 font-mono text-sm">
-                          ${total.toFixed(2)}
+                          ₹{total.toFixed(2)}
                         </div>
                         {e.splits && e.splits.length > 0 && (
                           <div className="text-[11px] mt-0.5">
                             {isPayer ? (
                               <span className="text-emerald-400 font-medium">
-                                you lent ${(total - myShare).toFixed(2)}
+                                you lent ₹{(total - myShare).toFixed(2)}
                               </span>
                             ) : (
                               <span className="text-rose-400 font-medium">
-                                you borrowed ${myShare.toFixed(2)}
+                                you borrowed ₹{myShare.toFixed(2)}
                               </span>
                             )}
                           </div>
