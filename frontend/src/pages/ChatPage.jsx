@@ -235,7 +235,10 @@ export default function ChatPage() {
     setVoiceError,
   );
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: 'smooth' }), [messages]);
+  // Braces matter: newer browsers return a Promise here, and an effect must not return one.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
 
   // Restore the last conversation and any actions waiting for approval (e.g. proposed over MCP).
   useEffect(() => {

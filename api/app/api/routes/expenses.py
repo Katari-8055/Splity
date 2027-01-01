@@ -26,9 +26,7 @@ async def _create(body: CreateExpenseIn, user: CurrentUser, session: SessionDep)
     return await expenses_service.create_expense(session, user, data)
 
 
-# "/save" is kept as an alias because the legacy client calls both paths.
 router.add_api_route("/create", _create, methods=["POST"], status_code=status.HTTP_201_CREATED)
-router.add_api_route("/save", _create, methods=["POST"], status_code=status.HTTP_201_CREATED)
 
 
 @router.get("/history")

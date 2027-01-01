@@ -179,7 +179,6 @@ frontend/
     services/api.js         # all API calls, SSE parser, uploads, blob image URLs
     pages/                  # Dashboard, Friends, Groups, GroupDetail, Expenses, AddExpense,
                             # Bills, Insights, Chat, AIOps, Notifications, SignIn, SignUp
-    components/ui/          # Radix + Tailwind components (button, card, dialog, select ...)
     components/dashboard/   # QuickStats, RecentActivity
 ```
 
@@ -247,7 +246,7 @@ AI layer services ko call karta hai, routes ko nahi. Isliye AI ko wahi authoriza
 - **API layer:** `services/api.js` - `fetchAPI()` har request mein `Authorization: Bearer <token>` lagata hai; 401 pe localStorage clear karke `/signin` redirect.
 - **Chat streaming:** `streamChat()` `fetch` ka `response.body.getReader()` use karke SSE frames (`\n\n` se separate) parse karta hai, har `data:` line JSON hai.
 - **Images behind auth:** `authedBlobUrl()` - `<img src>` header nahi bhej sakta, isliye fetch karke blob URL banate hain.
-- **UI kit:** Radix UI primitives + Tailwind (shadcn-style) in `components/ui`.
+- **UI:** Tailwind CSS classes directly in the pages.
 - **Charts:** AI Ops page Recharts use karta hai.
 
 ## 2.6 Database structure (summary)
@@ -274,11 +273,11 @@ Sab routes `/api` prefix ke saath. Full table Section 7.
 | users | /users | GET /profile, GET /search |
 | friends | /friends | GET "", GET /search, POST /add, POST /send-reminder |
 | groups | /groups | GET "", POST "", GET /{id}, GET /{id}/expenses, GET/POST /{id}/messages |
-| expenses | /expenses | POST /create (+ /save alias), GET /history, POST /ai-split, GET /balances, POST /settle, POST /{id}/pay |
+| expenses | /expenses | POST /create, GET /history, POST /ai-split, GET /balances, POST /settle, POST /{id}/pay |
 | notifications | /notifications | GET "", POST /ack |
 | analytics | (none) | GET /analytics, GET /dashboard |
 | ai | /ai | POST /chat, GET /actions, POST /actions/{id}/confirm, POST /actions/{id}/cancel, GET /conversations/{id}/messages, POST /categorize, POST /transcribe, GET /ops/*, POST /ops/reindex |
-| receipts | (none) | POST /receipts (+ /bills/ocr/upload), GET /receipts, GET /receipts/{id}, GET /receipts/{id}/image, POST /receipts/{id}/assign, POST /receipts/{id}/split |
+| receipts | (none) | POST /receipts, GET /receipts, GET /receipts/{id}, GET /receipts/{id}/image, POST /receipts/{id}/assign, POST /receipts/{id}/split |
 
 ## 2.8 External integrations
 

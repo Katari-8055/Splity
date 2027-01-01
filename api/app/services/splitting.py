@@ -4,7 +4,7 @@ Invariant for every function: the shares always add up to exactly the total.
 """
 
 from dataclasses import dataclass
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation
 
 MAX_AMOUNT = Decimal("10000000.00")
 HUNDRED = Decimal(100)
@@ -101,7 +101,3 @@ def custom_split(total_cents: int, amounts: dict[str, Decimal | int | float | st
     if total != total_cents:
         raise SplitError(f"Shares add up to {from_cents(total)} but the expense total is {from_cents(total_cents)}")
     return shares
-
-
-def round_money(value: Decimal) -> Decimal:
-    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)

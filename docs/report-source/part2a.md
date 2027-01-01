@@ -14,9 +14,8 @@ Technologies jo repository se discover hui (`api/pyproject.toml`, `frontend/pack
 | AI | Google Gemini, LiteLLM, LangGraph (langchain-core comes with it), MCP SDK, sqlglot, Langfuse (OpenTelemetry) |
 | Tooling | uv, ruff, Docker Compose, PyYAML |
 | Testing | pytest, pytest-asyncio, httpx, Hypothesis |
-| Frontend | React 19, Vite 6, React Router 7, Tailwind CSS 3, Radix UI, class-variance-authority, clsx, tailwind-merge, react-markdown, Recharts, sonner, lucide-react, heroicons, date-fns |
+| Frontend | React 19, Vite 6, React Router 7, Tailwind CSS 3, react-markdown, Recharts |
 | Browser APIs | Fetch + ReadableStream (SSE parsing), MediaRecorder, speechSynthesis, localStorage, Blob URLs |
-| Installed but not used in `src/` | chart.js, react-chartjs-2, framer-motion, @tanstack/react-table, rehype-raw (cleanup candidate) |
 
 ## 3.1 Python 3.12 and asyncio
 
@@ -70,7 +69,7 @@ Technologies jo repository se discover hui (`api/pyproject.toml`, `frontend/pack
 - `app/api/routes/ai.py: chat` - `StreamingResponse(media_type="text/event-stream")` with `Cache-Control: no-cache` aur `X-Accel-Buffering: no` (nginx buffering band).
 - `?stream=false` - eval harness ke liye same endpoint JSON return karta hai.
 - `require_admin` dependency -> `AdminUser` alias -> ops routes.
-- `router.add_api_route("/create", ...)` aur `/save` - legacy alias.
+- `router.add_api_route("/create", ...)` - expense create route.
 - `Query(default=7, ge=1, le=90)`, `pattern="^(recent|slowest)$"` - query param validation.
 
 **Kyun chuna / alternatives:**

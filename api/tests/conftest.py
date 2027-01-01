@@ -8,7 +8,6 @@ real Alembic migrations, so the migrations get tested too.
 import os
 
 os.environ.setdefault("JWT_SECRET", "test-secret-key-that-is-at-least-32-characters-long")
-os.environ.setdefault("ENVIRONMENT", "test")
 
 from collections.abc import AsyncIterator  # noqa: E402
 from pathlib import Path  # noqa: E402

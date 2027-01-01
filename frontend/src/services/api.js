@@ -33,7 +33,6 @@ async function fetchAPI(endpoint, options = {}) {
 export const authService = {
   signin: (email, password) => fetchAPI('/auth/signin', { method: 'POST', body: JSON.stringify({ email, password }) }),
   signup: (data) => fetchAPI('/auth/signup', { method: 'POST', body: JSON.stringify(data) }),
-  getProfile: () => fetchAPI('/users/profile'),
 };
 
 export const userService = {
@@ -75,31 +74,6 @@ export const analyticsService = {
 export const notificationService = {
   getNotifications: () => fetchAPI('/notifications'),
   acknowledge: (notificationId) => fetchAPI('/notifications/ack', { method: 'POST', body: JSON.stringify({ notificationId }) }),
-};
-
-export const billService = {
-  uploadOCR: async (file) => {
-    const formData = new FormData();
-    formData.append('receipt', file);
-
-    const token = localStorage.getItem('token');
-
-    const response = await fetch('/api/bills/ocr/upload', {
-      method: 'POST',
-      headers: {
-        ...(token ? { Authorization: `Bearer ${token}` } : {})
-      },
-      body: formData
-    });
-
-    if (!response.ok) {
-      const err = await response.json().catch(() => ({}));
-      throw new Error(err.error || `Upload failed: ${response.statusText}`);
-    }
-    return response.json();
-  },
-  getBill: (billId) => fetchAPI(`/bills/${billId}`),
-  getUserBills: () => fetchAPI('/bills/user/me'),
 };
 
 /**

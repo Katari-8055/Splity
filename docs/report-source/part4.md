@@ -158,7 +158,7 @@ analytics schema: my_expenses, my_expense_people, my_settlements, my_receipt_ite
 | GET | /api/groups/{id} | Member | Group detail |
 | GET | /api/groups/{id}/expenses | Member | Group expenses |
 | GET/POST | /api/groups/{id}/messages | Member | Group chat |
-| POST | /api/expenses/create (alias /save) | Yes | Create expense |
+| POST | /api/expenses/create | Yes | Create expense |
 | GET | /api/expenses/history | Yes | Filtered history (category, startDate, endDate) |
 | POST | /api/expenses/ai-split | Yes (AI limit) | Category suggestion (legacy) |
 | GET | /api/expenses/balances | Yes | All balances |
@@ -180,9 +180,9 @@ analytics schema: my_expenses, my_expense_people, my_settlements, my_receipt_ite
 | GET | /api/ai/ops/traces | Admin | Trace list |
 | GET | /api/ai/ops/traces/{id} | Admin | Trace detail |
 | POST | /api/ai/ops/reindex | Admin | Rebuild RAG + seed SQL examples |
-| POST | /api/receipts (alias /bills/ocr/upload) | Yes (AI limit) | Upload + OCR |
-| GET | /api/receipts (alias /bills/user/me) | Yes | My receipts |
-| GET | /api/receipts/{id} (alias /bills/{id}) | Owner | Receipt + items |
+| POST | /api/receipts | Yes (AI limit) | Upload + OCR |
+| GET | /api/receipts | Yes | My receipts |
+| GET | /api/receipts/{id} | Owner | Receipt + items |
 | GET | /api/receipts/{id}/image | Owner | Image file |
 | POST | /api/receipts/{id}/assign | Owner (AI limit) | Item assignment preview |
 | POST | /api/receipts/{id}/split | Owner | Create expense from items |

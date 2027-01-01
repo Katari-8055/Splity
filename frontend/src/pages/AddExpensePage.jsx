@@ -59,12 +59,16 @@ export default function AddExpensePage() {
     setError('');
 
     try {
+      // A group expense is shared by every member; otherwise use the friends ticked below.
+      const friendIds = groupId
+        ? (await groupService.getGroupDetails(groupId)).members.map((m) => m.id)
+        : selectedFriends;
       await expenseService.createExpense({
         description,
         amount: parseFloat(amount),
         category,
         subcategory,
-        friendIds: selectedFriends,
+        friendIds,
         splitType,
         groupId: groupId || undefined
       });

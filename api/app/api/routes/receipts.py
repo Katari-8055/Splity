@@ -38,7 +38,6 @@ async def _read_upload(file: UploadFile) -> bytes:
 
 
 @router.post("/receipts")
-@router.post("/bills/ocr/upload")  # legacy path used by the Bills page
 async def upload_receipt(user: CurrentUser, session: SessionDep, receipt: UploadFile = File(...)):
     enforce_ai_limit(user)
     data = await _read_upload(receipt)
@@ -59,14 +58,12 @@ async def upload_receipt(user: CurrentUser, session: SessionDep, receipt: Upload
 
 
 @router.get("/receipts")
-@router.get("/bills/user/me")
 async def my_receipts(user: CurrentUser, session: SessionDep):
     rows = await receipts_service.list_for_user(session, user.id)
     return [receipts_service.receipt_dict(r, []) for r in rows]
 
 
 @router.get("/receipts/{receipt_id}")
-@router.get("/bills/{receipt_id}")
 async def get_receipt(receipt_id: str, user: CurrentUser, session: SessionDep):
     receipt, items = await receipts_service.get_owned(session, user.id, receipt_id)
     return receipts_service.receipt_dict(receipt, items)
